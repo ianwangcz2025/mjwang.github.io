@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="The personal website of Minjiang (Ian) Wang, an administrative professional and community volunteer based in Cambridge, Massachusetts."
+  >
+
+  <title>Ian Wang | Administrative Professional</title>
+
+  <style>
+    :root {
+      --primary: #8b1d2c;
+      --primary-dark: #681521;
+      --accent: #d8a54a;
+      --background: #f7f7f4;
+      --surface: #ffffff;
+      --text: #222222;
+      --muted: #60656d;
+      --border: #deded8;
+      --shadow: 0 12px 32px rgba(25, 25, 25, 0.08);
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .navigation {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .logo {
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 105px 0 90px;
+      background:
+        radial-gradient(
+          circle at 85% 15%,
+          rgba(216, 165, 74, 0.18),
+          transparent 26%
+        ),
+        linear-gradient(135deg, #ffffff 0%, #f3eee9 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-size: clamp(2.8rem, 7vw, 5.3rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      color: var(--muted);
+      font-size: 1.17rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 750;
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .button-primary:hover {
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .profile-placeholder {
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      justify-self: end;
+      background: var(--primary);
+      border: 10px solid rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+      color: #ffffff;
+      font-family: Georgia, serif;
+      font-size: 4rem;
+      font-weight: 700;
+    }
+
+    /* General sections */
+
+    section {
+      padding: 88px 0;
+    }
+
+    section:nth-of-type(even) {
+      background: var(--surface);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 50px;
+      margin-bottom: 45px;
+    }
+
+    .section-label {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 50px;
+    }
+
+    .quick-facts {
+      list-style: none;
+    }
+
+    .quick-facts li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .quick-facts strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .about-copy p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    /* Experience */
+
+    .timeline {
+      margin-left: 270px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 55px 34px;
+      border-left: 2px solid var(--border);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 5px;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      background: var(--primary);
+      border: 3px solid var(--background);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .timeline-date {
+      margin-bottom: 7px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .organization {
+      margin: 5px 0 15px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .timeline-item ul {
+      padding-left: 20px;
+    }
+
+    .timeline-item li {
+      margin-bottom: 7px;
+    }
+
+    /* Cards */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(25, 25, 25, 0.04);
+    }
+
+    .card h3 {
+      margin-bottom: 5px;
+      font-size: 1.22rem;
+    }
+
+    .card-meta {
+      margin-bottom: 14px;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 750;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    /* Education and skills */
+
+    .education-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+    }
+
+    .education-card {
+      padding: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .education-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+    }
+
+    .degree {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .education-date {
+      margin: 12px 0;
+      color: var(--primary);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .honors {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .honors strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .skill {
+      padding: 8px 13px;
+      background: #f1ece7;
+      border: 1px solid #e2d7cd;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    /* Contact */
+
+    .contact {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .contact .section-label,
+    .contact a {
+      color: #f5d79e;
+    }
+
+    .contact .section-intro {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      padding: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+    }
+
+    .contact-box h3 {
+      margin-bottom: 5px;
+      font-size: 1.35rem;
+    }
+
+    .contact-box p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .contact .button {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--primary);
+    }
+
+    footer {
+      padding: 28px 0;
+      background: #191919;
+      color: #b8b8b8;
+      text-align: center;
+      font-size: 0.87rem;
+    }
+
+    /* Responsive design */
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 72px 0;
+      }
+
+      .hero-grid,
+      .section-heading,
+      .about-grid,
+      .education-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 45px;
+      }
+
+      .profile-placeholder {
+        width: 180px;
+        height: 180px;
+        justify-self: start;
+        font-size: 3rem;
+      }
+
+      .section-heading,
+      .about-grid {
+        gap: 20px;
+      }
+
+      .timeline {
+        margin-left: 0;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: min(calc(100% - 28px), var(--max-width));
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="logo" href="#home">
+        Ian <span>Wang</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            Administrative Professional · Community Builder
+          </p>
+
+          <h1>Minjiang (Ian) Wang</h1>
+
+          <p class="hero-description">
+            I am an administrative professional based in Cambridge,
+            Massachusetts, with experience in faculty support, human
+            resources, event coordination, communications, and community
+            engagement.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">
+              View my experience
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="mailto:mjwang79@mit.edu"
+            >
+              Contact me
+            </a>
+          </div>
+        </div>
+
+        <div class="profile-placeholder" aria-label="Ian Wang initials">
+          IW
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">About</p>
+
+          <div>
+            <h2>Supporting people and strengthening communities</h2>
+
+            <p class="section-intro">
+              My work brings together administrative coordination,
+              communication, event planning, and a commitment to helping
+              people succeed.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <ul class="quick-facts">
+            <li>
+              <strong>Location</strong>
+              Cambridge, Massachusetts
+            </li>
+
+            <li>
+              <strong>Languages</strong>
+              English and Mandarin Chinese
+            </li>
+
+            <li>
+              <strong>Focus</strong>
+              Administration and community engagement
+            </li>
+          </ul>
+
+          <div class="about-copy">
+            <p>
+              I have professional experience in human resources,
+              recruitment, employee training, meeting coordination,
+              performance administration, and company-wide event planning.
+            </p>
+
+            <p>
+              My volunteer work has allowed me to develop additional
+              expertise in community communications, social media,
+              newsletters, graphic design, education, and inclusive event
+              programming.
+            </p>
+
+            <p>
+              I enjoy creating organized and welcoming environments in
+              which colleagues, students, and community members can
+              connect and thrive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Experience</p>
+
+          <div>
+            <h2>Professional experience</h2>
+
+            <p class="section-intro">
+              Experience supporting recruitment, employee development,
+              office operations, and organizational programming.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="timeline-date">2017–2019 · China</p>
+            <h3>Human Resources Specialist</h3>
+            <p class="organization">
+              Nanjing OCT Land Investment Ltd.
+            </p>
+
+            <ul>
+              <li>
+                Coordinated recruitment activities that resulted in the
+                hiring of more than 20 employees.
+              </li>
+
+              <li>
+                Organized at least six employee training programs and two
+                new-employee orientation sessions annually.
+              </li>
+
+              <li>
+                Maintained monthly attendance and leave records and
+                supported annual performance evaluations.
+              </li>
+
+              <li>
+                Helped plan five company-wide events each year.
+              </li>
+
+              <li>
+                Scheduled meetings, prepared meeting notes, and coordinated
+                monthly summaries across departments.
+              </li>
+
+              <li>
+                Received the company’s Excellent Employee Award in 2018.
+              </li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <p class="timeline-date">2016–2017 · China</p>
+            <h3>Human Resources Assistant</h3>
+            <p class="organization">Suning Universal Co., Ltd.</p>
+
+            <ul>
+              <li>
+                Supported recruitment activities for more than 20 new
+                employees.
+              </li>
+
+              <li>
+                Assisted with two new-employee orientations and eight
+                employee training programs.
+              </li>
+
+              <li>
+                Provided administrative and logistical support to the
+                human resources team.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Community</p>
+
+          <div>
+            <h2>Volunteer and community engagement</h2>
+
+            <p class="section-intro">
+              I contribute to educational programs, community
+              communications, and events that help people feel connected.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>MIT Spouses & Partners Connect</h3>
+            <p class="card-meta">Volunteer · 2023–Present</p>
+            <p>
+              Create Instagram stories and promotional materials to
+              publicize events and share information with the community
+              through Instagram and Slack.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Cambridge Learning Center</h3>
+            <p class="card-meta">Class Aide · 2023–Present</p>
+            <p>
+              Support classroom instruction, help prepare lessons, and
+              work individually or in small groups with students who need
+              additional assistance.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>University of Rochester Graduate Housing</h3>
+            <p class="card-meta">Volunteer · 2021–2023</p>
+            <p>
+              Produced weekly Mailchimp newsletters, managed social media,
+              designed event materials, maintained resident information,
+              supported meetings, and proposed seasonal community events.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Additional Community Service</h3>
+            <p class="card-meta">2023</p>
+            <p>
+              Volunteered with the Kendall Square Association, MIT Choose
+              to Reuse, and the University of Rochester Brain Awareness
+              Campaign.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Background</p>
+
+          <div>
+            <h2>Education and skills</h2>
+
+            <p class="section-intro">
+              A background in human resource management supported by
+              practical communication and administrative skills.
+            </p>
+          </div>
+        </div>
+
+        <div class="education-layout">
+          <article class="education-card">
+            <h3>Nanjing University of Finance and Economics</h3>
+
+            <p class="degree">
+              Bachelor of Business Administration in Human Resource
+              Management
+            </p>
+
+            <p class="education-date">2016 · China</p>
+
+            <div class="honors">
+              <strong>Honors and awards</strong>
+
+              <p>
+                Outstanding Graduate, Merit Student of Jiangsu Province,
+                and recipient of the China National Scholarship in 2015
+                and 2016.
+              </p>
+            </div>
+          </article>
+
+          <article class="education-card">
+            <h3>Skills</h3>
+
+            <div class="skills" aria-label="Professional skills">
+              <span class="skill">Microsoft Word</span>
+              <span class="skill">Microsoft Excel</span>
+              <span class="skill">PowerPoint</span>
+              <span class="skill">Outlook</span>
+              <span class="skill">Canva</span>
+              <span class="skill">Mailchimp</span>
+              <span class="skill">Doodle</span>
+              <span class="skill">Event Planning</span>
+              <span class="skill">Social Media</span>
+              <span class="skill">Mandarin Chinese</span>
+              <span class="skill">English</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Contact</p>
+
+          <div>
+            <h2>Let’s connect</h2>
+
+            <p class="section-intro">
+              Please feel free to contact me about professional and
+              community opportunities.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <h3>Minjiang (Ian) Wang</h3>
+            <p>Cambridge, Massachusetts</p>
+            <a href="mailto:mjwang79@mit.edu">
+              mjwang79@mit.edu
+            </a>
+          </div>
+
+          <a
+            class="button"
+            href="mailto:mjwang79@mit.edu"
+            aria-label="Send Ian Wang an email"
+          >
+            Send an email
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        &copy; <span id="year"></span> Minjiang (Ian) Wang.
+        Built with GitHub Pages.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
